@@ -1,0 +1,169 @@
+/* ============================
+   Cat body parts — transform-box: fill-box ensures transform-origin is
+   relative to each element's own bounding box, not the SVG viewport.
+   ============================ */
+
+.cat-body-group {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: catBounce var(--bounce-dur, 0.55s) ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+  will-change: transform;
+}
+
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 15% 10%;
+  animation: tailWag var(--tail-dur, 0.45s) ease-in-out infinite alternate;
+  animation-play-state: var(--play-state, running);
+  will-change: transform;
+}
+
+.cat-left-arm {
+  transform-box: fill-box;
+  transform-origin: 80% 20%;
+  animation: leftArmWave var(--arm-dur, 0.5s) ease-in-out infinite alternate;
+  animation-play-state: var(--play-state, running);
+  will-change: transform;
+}
+
+.cat-right-arm {
+  transform-box: fill-box;
+  transform-origin: 20% 20%;
+  animation: rightArmWave var(--arm-dur, 0.5s) ease-in-out infinite alternate;
+  animation-play-state: var(--play-state, running);
+  will-change: transform;
+}
+
+.cat-head-group {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: headBob var(--head-dur, 0.3s) ease-in-out infinite alternate;
+  animation-play-state: var(--play-state, running);
+  will-change: transform;
+}
+
+/* ============================
+   Keyframes
+   ============================ */
+
+@keyframes catBounce {
+  0%, 100% { transform: translateY(0) scaleX(1)   scaleY(1); }
+  30%       { transform: translateY(-22px) scaleX(0.94) scaleY(1.06); }
+  60%       { transform: translateY(-18px) scaleX(0.94) scaleY(1.06); }
+  80%       { transform: translateY(-6px)  scaleX(1.03) scaleY(0.97); }
+}
+
+@keyframes tailWag {
+  0%   { transform: rotate(-28deg); }
+  100% { transform: rotate(28deg); }
+}
+
+@keyframes leftArmWave {
+  0%   { transform: rotate(-35deg); }
+  100% { transform: rotate(25deg); }
+}
+
+@keyframes rightArmWave {
+  0%   { transform: rotate(35deg); }
+  100% { transform: rotate(-25deg); }
+}
+
+@keyframes headBob {
+  0%   { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg); }
+}
+
+/* ============================
+   Speed variants — override animation duration via custom properties
+   ============================ */
+
+.speed-slow {
+  --bounce-dur: 1.1s;
+  --tail-dur: 0.9s;
+  --arm-dur: 1s;
+  --head-dur: 0.6s;
+}
+
+.speed-normal {
+  --bounce-dur: 0.55s;
+  --tail-dur: 0.45s;
+  --arm-dur: 0.5s;
+  --head-dur: 0.3s;
+}
+
+.speed-fast {
+  --bounce-dur: 0.27s;
+  --tail-dur: 0.22s;
+  --arm-dur: 0.25s;
+  --head-dur: 0.15s;
+}
+
+/* ============================
+   Musical notes floating up
+   ============================ */
+
+.music-notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.8rem;
+  color: #FFD700;
+  opacity: 0;
+  animation: floatNote 2.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.note-1 { left: 8%;  animation-delay: 0s;    animation-duration: 2s; }
+.note-2 { left: 78%; animation-delay: 0.6s;  animation-duration: 2.4s; }
+.note-3 { left: 20%; animation-delay: 1.1s;  animation-duration: 1.9s; }
+.note-4 { left: 65%; animation-delay: 1.7s;  animation-duration: 2.2s; }
+
+@keyframes floatNote {
+  0%   { transform: translateY(60px) rotate(0deg);   opacity: 0; }
+  15%  { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { transform: translateY(-80px) rotate(25deg); opacity: 0; }
+}
+
+/* ============================
+   Stage lights sweep
+   ============================ */
+
+@keyframes lightLeft {
+  0%, 100% { transform: rotate(-30deg); opacity: 0.6; }
+  50%       { transform: rotate(-10deg); opacity: 1; }
+}
+
+@keyframes lightCenter {
+  0%, 100% { transform: rotate(0deg);  opacity: 0.5; }
+  50%       { transform: rotate(5deg); opacity: 1; }
+}
+
+@keyframes lightRight {
+  0%, 100% { transform: rotate(30deg);  opacity: 0.6; }
+  50%       { transform: rotate(10deg); opacity: 1; }
+}
+
+/* ============================
+   Stars twinkle
+   ============================ */
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.4); }
+}
+
+/* ============================
+   Toggle button pulse when playing
+   ============================ */
+
+@keyframes buttonPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 140, 66, 0.5); }
+  50%       { box-shadow: 0 0 30px rgba(255, 140, 66, 0.9); }
+}
